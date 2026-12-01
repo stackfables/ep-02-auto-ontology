@@ -1,0 +1,31 @@
+# Overrides for NVIDIA's docker-compose.yml. Copy it next to that file as docker-compose.override.yml.
+#   * use NVIDIA's published images instead of building from source
+#   * publish every port on localhost only (the default publishes Postgres and the web app on all interfaces)
+#   * keep pgAdmin off unless you ask for it (docker compose --profile tools up)
+services:
+  postgres:
+    ports: !override
+      - "127.0.0.1:5432:5432"
+  pgadmin:
+    profiles: ["tools"]
+  auto-ontology:
+    image: nvcr.io/nvidia/auto-ontology:1.3.0
+    build: !reset null
+    ports: !override
+      - "127.0.0.1:3001:3001"
+  ingestion-service:
+    image: nvcr.io/nvidia/auto-ontology:1.3.0
+    build: !reset null
+    ports: !override
+      - "127.0.0.1:3002:3002"
+  auto-ontology-migrate:
+    image: nvcr.io/nvidia/auto-ontology:1.3.0
+    build: !reset null
+  frontend-migrate:
+    image: nvcr.io/nvidia/auto-ontology-frontend:1.3.0
+    build: !reset null
+  auto-ontology-frontend:
+    image: nvcr.io/nvidia/auto-ontology-frontend:1.3.0
+    build: !reset null
+    ports: !override
+      - "127.0.0.1:3000:3000"

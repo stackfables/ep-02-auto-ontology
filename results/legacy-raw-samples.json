@@ -1,0 +1,212 @@
+[
+  {
+    "approach": "raw-samples",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "w-customers",
+    "outcome": "right",
+    "seconds": 13,
+    "sql": "SELECT COUNT(*) FROM cust_mst WHERE cust_typ = 'W'"
+  },
+  {
+    "approach": "raw-samples",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 39,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "region",
+    "outcome": "right",
+    "seconds": 18,
+    "sql": "SELECT reg_nm, COUNT(*) AS order_count\nFROM ord_hdr\nJOIN cust_mst ON ord_hdr.cust_id = cust_mst.cust_id\nJOIN reg_mst ON cust_mst.reg_cd = reg_mst.reg_cd\nWHERE ord_hdr.sts = 'D' AND ord_dt BETWEEN 20230101 AND 20231231\nGROUP BY reg_nm\nORDER BY order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "raw-samples",
+    "question": "region",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "region",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "region",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "region",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "billed",
+    "outcome": "right",
+    "seconds": 30,
+    "sql": "SELECT c.cust_nm, COUNT(h.ord_no) AS order_count\nFROM ord_hdr h\nJOIN cust_mst c ON h.bill_cust_id = c.cust_id\nWHERE h.ord_dt BETWEEN 20230101 AND 20231231\n  AND h.sts != 'C'\nGROUP BY c.cust_nm\nORDER BY order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "raw-samples",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw-samples",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  }
+]

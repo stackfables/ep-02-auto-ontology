@@ -1,0 +1,212 @@
+[
+  {
+    "approach": "raw",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 33,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 37,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 20,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "w-customers",
+    "outcome": "no answer",
+    "seconds": 17,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 33,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 26,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "cancelled",
+    "outcome": "no answer",
+    "seconds": 42,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 27,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 35,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "returns",
+    "outcome": "wrong answer",
+    "seconds": 53,
+    "sql": "SELECT SUM(ord_dtl.ln_amt * COALESCE(fx_rt.rt, 1)) \nFROM public.ord_hdr \nINNER JOIN public.ord_dtl ON ord_hdr.ord_no = ord_dtl.ord_no \nLEFT JOIN public.fx_rt ON ord_hdr.cur_cd = fx_rt.cur_cd \nWHERE ord_dtl.ln_typ = 'R' \n  AND ord_hdr.ord_dt BETWEEN 20230101 AND 20231231"
+  },
+  {
+    "approach": "raw",
+    "question": "returns",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "region",
+    "outcome": "wrong answer",
+    "seconds": 19,
+    "sql": "SELECT reg_mst.reg_nm, COUNT(*) AS delivered_order_count\nFROM ord_hdr\nJOIN cust_mst ON ord_hdr.cust_id = cust_mst.cust_id\nJOIN reg_mst ON cust_mst.reg_cd = reg_mst.reg_cd\nWHERE ord_hdr.sts = 'Delivered'\n  AND ord_hdr.ord_dt >= 20230101 AND ord_hdr.ord_dt <= 20231231\nGROUP BY reg_mst.reg_nm\nORDER BY delivered_order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "raw",
+    "question": "region",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "region",
+    "outcome": "wrong answer",
+    "seconds": 17,
+    "sql": "SELECT reg_mst.reg_cd, reg_mst.reg_nm, COUNT(*) AS delivered_order_count\nFROM ord_hdr\nJOIN cust_mst ON ord_hdr.cust_id = cust_mst.cust_id\nJOIN reg_mst ON cust_mst.reg_cd = reg_mst.reg_cd\nWHERE ord_hdr.sts = 'delivered'\n  AND ord_hdr.ord_dt >= 20230101 AND ord_hdr.ord_dt <= 20231231\nGROUP BY reg_mst.reg_cd, reg_mst.reg_nm\nORDER BY delivered_order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "raw",
+    "question": "region",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "region",
+    "outcome": "wrong answer",
+    "seconds": 25,
+    "sql": "SELECT reg_mst.reg_nm, COUNT(*) AS delivered_orders\nFROM ord_hdr\nJOIN cust_mst ON ord_hdr.cust_id = cust_mst.cust_id\nJOIN reg_mst ON cust_mst.reg_cd = reg_mst.reg_cd\nWHERE ord_hdr.del_flg = 'Y'\n  AND ord_hdr.ord_dt BETWEEN 20230101 AND 20231231\nGROUP BY reg_mst.reg_nm\nORDER BY delivered_orders DESC\nLIMIT 1"
+  },
+  {
+    "approach": "raw",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 35,
+    "sql": "SELECT COALESCE(SUM(od.ln_amt / NULLIF(fx.rt, 0)), 0) AS total_sales_usd\nFROM ord_dtl od\nJOIN ord_hdr oh ON od.ord_no = oh.ord_no\nJOIN fx_rt fx ON oh.cur_cd = fx.cur_cd\nWHERE oh.ord_dt BETWEEN 20230101 AND 20231231\n  AND oh.sts IN ('Shipped', 'Delivered')\n  AND oh.del_flg = 'N'"
+  },
+  {
+    "approach": "raw",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 30,
+    "sql": "SELECT COALESCE(SUM(od.ln_amt * fr.rt), 0)\nFROM public.ord_dtl od\nJOIN public.ord_hdr oh ON od.ord_no = oh.ord_no\nJOIN public.fx_rt fr ON oh.cur_cd = fr.cur_cd\nWHERE oh.ord_dt >= 20230101 AND oh.ord_dt <= 20231231\n  AND oh.sts IN ('shipped', 'delivered')"
+  },
+  {
+    "approach": "raw",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "sales-usd",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  },
+  {
+    "approach": "raw",
+    "question": "billed",
+    "outcome": "right",
+    "seconds": 21,
+    "sql": "SELECT c.cust_nm, COUNT(o.ord_no) AS order_count FROM ord_hdr o JOIN cust_mst c ON o.bill_cust_id = c.cust_id WHERE o.ord_dt >= 20230000 AND o.ord_dt <= 20231231 AND o.sts <> 'Cancelled' GROUP BY c.cust_nm ORDER BY order_count DESC LIMIT 1"
+  },
+  {
+    "approach": "raw",
+    "question": "billed",
+    "outcome": "no answer",
+    "seconds": 0,
+    "sql": null
+  }
+]

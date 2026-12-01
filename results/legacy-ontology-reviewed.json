@@ -1,0 +1,37 @@
+[
+  {
+    "approach": "ontology-reviewed",
+    "question": "cancelled",
+    "outcome": "right",
+    "seconds": 28,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE del_flg = 'N'\n  AND sts = 'X'\n  AND ord_dt >= 20230101 AND ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology-reviewed",
+    "question": "cancelled",
+    "outcome": "right",
+    "seconds": 21,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE sts = 'X'\n  AND ord_dt >= 20230101 AND ord_dt <= 20231231\n  AND del_flg = 'N'"
+  },
+  {
+    "approach": "ontology-reviewed",
+    "question": "cancelled",
+    "outcome": "right",
+    "seconds": 17,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE sts = 'X'\n  AND del_flg = 'N'\n  AND ord_dt BETWEEN 20230101 AND 20231231"
+  },
+  {
+    "approach": "ontology-reviewed",
+    "question": "cancelled",
+    "outcome": "right",
+    "seconds": 25,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE ord_dt BETWEEN 20230101 AND 20231231\n  AND sts = 'X'\n  AND del_flg = 'N'"
+  },
+  {
+    "approach": "ontology-reviewed",
+    "question": "cancelled",
+    "outcome": "wrong answer",
+    "seconds": 26,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE ord_dt >= 20230101 AND ord_dt <= 20231231\n  AND sts = 'D'\n  AND del_flg = 'N'"
+  }
+]

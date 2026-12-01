@@ -1,0 +1,212 @@
+[
+  {
+    "approach": "ontology",
+    "question": "w-customers",
+    "outcome": "right",
+    "seconds": 16,
+    "sql": "SELECT COUNT(*) AS wholesale_customer_count FROM public.cust_mst WHERE cust_typ = 'W'"
+  },
+  {
+    "approach": "ontology",
+    "question": "w-customers",
+    "outcome": "right",
+    "seconds": 16,
+    "sql": "SELECT COUNT(*) AS wholesale_customer_count\nFROM public.cust_mst\nWHERE cust_typ = 'W'"
+  },
+  {
+    "approach": "ontology",
+    "question": "w-customers",
+    "outcome": "right",
+    "seconds": 33,
+    "sql": "SELECT COUNT(*) AS wholesale_customer_count FROM public.cust_mst WHERE cust_typ = 'W'"
+  },
+  {
+    "approach": "ontology",
+    "question": "w-customers",
+    "outcome": "right",
+    "seconds": 12,
+    "sql": "SELECT COUNT(*) AS wholesale_customer_count\nFROM public.cust_mst\nWHERE cust_typ = 'W'"
+  },
+  {
+    "approach": "ontology",
+    "question": "w-customers",
+    "outcome": "right",
+    "seconds": 17,
+    "sql": "SELECT COUNT(*) AS wholesale_customer_count FROM public.cust_mst WHERE cust_typ = 'W'"
+  },
+  {
+    "approach": "ontology",
+    "question": "cancelled",
+    "outcome": "wrong answer",
+    "seconds": 19,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE sts = 'X'\n  AND ord_dt BETWEEN 20230101 AND 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "cancelled",
+    "outcome": "wrong answer",
+    "seconds": 47,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE sts = 'X'\n  AND ord_dt BETWEEN 20230101 AND 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "cancelled",
+    "outcome": "wrong answer",
+    "seconds": 24,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE sts = 'X'\nAND ord_dt >= 20230101 AND ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "cancelled",
+    "outcome": "wrong answer",
+    "seconds": 33,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023\nFROM public.ord_hdr\nWHERE sts = 'X'\n  AND ord_dt >= 20230101 AND ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "cancelled",
+    "outcome": "wrong answer",
+    "seconds": 29,
+    "sql": "SELECT COUNT(*) AS cancelled_orders_2023 \nFROM public.ord_hdr \nWHERE sts = 'X' \n  AND ord_dt >= 20230101 AND ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "returns",
+    "outcome": "wrong answer",
+    "seconds": 47,
+    "sql": "SELECT SUM(\n  CASE WHEN o.cur_cd = 'USD' THEN d.ln_amt\n       WHEN o.cur_cd = 'EUR' THEN d.ln_amt * 1.08\n       WHEN o.cur_cd = 'GBP' THEN d.ln_amt * 1.27\n  END\n) AS total_value_usd\nFROM public.ord_dtl d\nJOIN public.ord_hdr o ON d.ord_no = o.ord_no\nJOIN public.fx_rt f ON o.cur_cd = f.cur_cd\nWHERE d.ln_typ = 'R'\nAND o.ord_dt >= 20230101 AND o.ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "returns",
+    "outcome": "wrong answer",
+    "seconds": 71,
+    "sql": "SELECT SUM(\n  CASE WHEN o.cur_cd = 'USD' THEN d.ln_amt * 1.00\n       WHEN o.cur_cd = 'EUR' THEN d.ln_amt * 1.08\n       WHEN o.cur_cd = 'GBP' THEN d.ln_amt * 1.27\n  END\n) AS total_returned_value_usd\nFROM public.ord_hdr o\nJOIN public.ord_dtl d ON o.ord_no = d.ord_no\nWHERE d.ln_typ = 'R'\nAND o.ord_dt BETWEEN 20230101 AND 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "returns",
+    "outcome": "wrong answer",
+    "seconds": 60,
+    "sql": "SELECT SUM(\n  CASE WHEN h.cur_cd = 'USD' THEN d.ln_amt * r.rt\n       WHEN h.cur_cd = 'EUR' THEN d.ln_amt * r.rt\n       WHEN h.cur_cd = 'GBP' THEN d.ln_amt * r.rt\n  END) AS total_value_usd\nFROM public.ord_hdr h\nJOIN public.ord_dtl d ON h.ord_no = d.ord_no\nJOIN public.fx_rt r ON h.cur_cd = r.cur_cd\nWHERE h.ord_dt BETWEEN 20230101 AND 20231231\nAND d.ln_typ = 'R'"
+  },
+  {
+    "approach": "ontology",
+    "question": "returns",
+    "outcome": "wrong answer",
+    "seconds": 120,
+    "sql": "SELECT SUM(ord_dtl.ln_amt) AS total_value_of_returned_goods_2023_dollars\nFROM public.ord_hdr\nJOIN public.ord_dtl ON ord_hdr.ord_no = ord_dtl.ord_no\nWHERE ord_dtl.ln_typ = 'R'\nAND ord_hdr.ord_dt >= 20230101 AND ord_hdr.ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "returns",
+    "outcome": "wrong answer",
+    "seconds": 56,
+    "sql": "SELECT CAST(SUM(d.ln_amt * COALESCE(f.rt, 1.0)) AS NUMERIC) AS total_value_usd\nFROM public.ord_hdr o\nJOIN public.ord_dtl d ON o.ord_no = d.ord_no\nLEFT JOIN public.fx_rt f ON o.cur_cd = f.cur_cd\nWHERE d.ln_typ = 'R'\nAND o.ord_dt >= 20230101 AND o.ord_dt <= 20231231"
+  },
+  {
+    "approach": "ontology",
+    "question": "region",
+    "outcome": "right",
+    "seconds": 38,
+    "sql": "SELECT reg_nm, COUNT(DISTINCT ord_no) AS delivered_order_count\nFROM public.ord_hdr\nJOIN public.cust_mst ON cust_mst.cust_id = ord_hdr.cust_id\nJOIN public.reg_mst ON reg_mst.reg_cd = cust_mst.reg_cd\nWHERE ord_dt >= 20230101 AND ord_dt <= 20231231\n  AND ord_hdr.sts = 'D'\n  AND del_flg = 'N'\nGROUP BY reg_nm\nORDER BY delivered_order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "region",
+    "outcome": "right",
+    "seconds": 57,
+    "sql": "SELECT r.reg_nm, COUNT(DISTINCT o.ord_no) AS delivered_orders\nFROM public.ord_hdr o\nJOIN public.cust_mst c ON o.cust_id = c.cust_id\nJOIN public.reg_mst r ON c.reg_cd = r.reg_cd\nWHERE o.ord_dt >= 20230101 AND o.ord_dt <= 20231231\n  AND o.sts = 'D'\n  AND o.del_flg = 'N'\nGROUP BY r.reg_nm\nORDER BY delivered_orders DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "region",
+    "outcome": "right",
+    "seconds": 60,
+    "sql": "SELECT r.reg_nm, COUNT(*) AS delivered_order_count\nFROM public.ord_hdr o\nJOIN public.cust_mst c ON o.cust_id = c.cust_id\nJOIN public.reg_mst r ON c.reg_cd = r.reg_cd\nWHERE o.ord_dt BETWEEN 20230101 AND 20231231\n  AND o.sts = 'D'\n  AND o.del_flg = 'N'\nGROUP BY r.reg_nm\nORDER BY delivered_order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "region",
+    "outcome": "right",
+    "seconds": 15,
+    "sql": "SELECT reg_nm, COUNT(*) AS delivered_orders\nFROM public.ord_hdr h\nJOIN public.cust_mst c ON h.cust_id = c.cust_id\nJOIN public.reg_mst r ON c.reg_cd = r.reg_cd\nWHERE h.sts = 'D'\n  AND h.del_flg = 'N'\n  AND h.ord_dt BETWEEN 20230101 AND 20231231\nGROUP BY reg_nm\nORDER BY delivered_orders DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "region",
+    "outcome": "right",
+    "seconds": 39,
+    "sql": "SELECT r.reg_nm, COUNT(*) AS delivered_order_count\nFROM public.ord_hdr o\nJOIN public.cust_mst c ON o.cust_id = c.cust_id\nJOIN public.reg_mst r ON c.reg_cd = r.reg_cd\nWHERE o.sts = 'D'\n  AND o.ord_dt >= 20230101 AND o.ord_dt <= 20231231\nGROUP BY r.reg_nm\nORDER BY delivered_order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 19,
+    "sql": "SELECT CAST(SUM(ord_dtl.ln_amt * COALESCE(fx_rt.rt, 1)) AS NUMERIC) AS total_sales_usd\nFROM public.ord_hdr\nJOIN public.ord_dtl ON ord_hdr.ord_no = ord_dtl.ord_no\nLEFT JOIN public.fx_rt ON ord_hdr.cur_cd = fx_rt.cur_cd\nWHERE ord_hdr.ord_dt BETWEEN 20230101 AND 20231231\n  AND ord_hdr.sts IN ('S', 'D')\n  AND ord_dtl.ln_typ <> 'R'"
+  },
+  {
+    "approach": "ontology",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 36,
+    "sql": "SELECT SUM(dt.ln_amt) AS total_sales_usd\nFROM public.ord_dtl dt\nJOIN public.ord_hdr hdr ON dt.ord_no = hdr.ord_no\nWHERE hdr.ord_dt BETWEEN 20230101 AND 20231231\n  AND hdr.cur_cd = 'USD'\n  AND hdr.del_flg = 'N'\n  AND hdr.sts IN ('S', 'D')\n  AND dt.ln_typ != 'R'"
+  },
+  {
+    "approach": "ontology",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 76,
+    "sql": "SELECT SUM(ord_dtl.ln_amt) AS total_sales_usd\nFROM public.ord_dtl ord_dtl\nJOIN public.ord_hdr ord_hdr ON ord_dtl.ord_no = ord_hdr.ord_no\nJOIN public.cd_tbl cd_tbl ON ord_hdr.sts = cd_tbl.cd_val AND cd_tbl.tbl_nm = 'ord_hdr.sts'\nWHERE ord_hdr.ord_dt >= 20230101 AND ord_hdr.ord_dt <= 20231231\n  AND ord_hdr.cur_cd = 'USD'\n  AND cd_tbl.cd_dsc IN ('shipped', 'delivered')\n  AND ord_dtl.ln_typ != 'R'"
+  },
+  {
+    "approach": "ontology",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 62,
+    "sql": "WITH filtered AS (\nSELECT ord_dtl.ln_amt\nFROM public.ord_hdr ord_hdr\nJOIN public.ord_dtl ord_dtl ON ord_hdr.ord_no = ord_dtl.ord_no\nWHERE ord_hdr.cur_cd = 'USD'\n  AND ord_hdr.ord_dt >= 20230101 AND ord_hdr.ord_dt <= 20231231\n  AND ord_hdr.sts IN ('S', 'D')\n  AND ord_dtl.ln_typ != 'R'\n)\nSELECT SUM(ln_amt) AS total_sales_usd FROM filtered"
+  },
+  {
+    "approach": "ontology",
+    "question": "sales-usd",
+    "outcome": "wrong answer",
+    "seconds": 51,
+    "sql": "SELECT CAST(SUM(od.ln_amt * rt.rt) AS NUMERIC) AS total_sales_usd\nFROM public.ord_hdr oh\nJOIN public.ord_dtl od ON oh.ord_no = od.ord_no\nJOIN public.fx_rt rt ON oh.cur_cd = rt.cur_cd\nWHERE oh.ord_dt BETWEEN 20230101 AND 20231231\n  AND oh.sts IN ('S', 'D')\n  AND od.ln_typ = 'S'"
+  },
+  {
+    "approach": "ontology",
+    "question": "billed",
+    "outcome": "right",
+    "seconds": 37,
+    "sql": "SELECT c.cust_nm, COUNT(*) AS order_count\nFROM public.ord_hdr o\nJOIN public.cust_mst c ON o.bill_cust_id = c.cust_id\nWHERE o.ord_dt >= 20230101 AND o.ord_dt <= 20231231\n  AND o.sts != 'X'\nGROUP BY c.cust_nm\nORDER BY order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "billed",
+    "outcome": "wrong answer",
+    "seconds": 46,
+    "sql": "SELECT c.cust_nm, COUNT(*) AS order_count\nFROM public.ord_hdr o\nJOIN public.cust_mst c ON o.bill_cust_id = c.cust_id\nWHERE o.ord_dt >= 20230101 AND o.ord_dt <= 20231231 AND o.sts != 'X'\nGROUP BY c.cust_id, c.cust_nm\nORDER BY order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "billed",
+    "outcome": "wrong answer",
+    "seconds": 38,
+    "sql": "SELECT h.bill_cust_id, c.cust_nm, COUNT(*) AS order_count\nFROM public.ord_hdr h\nJOIN public.cust_mst c ON h.bill_cust_id = c.cust_id\nWHERE h.ord_dt >= 20230101 AND h.ord_dt <= 20231231\n  AND h.sts != 'X'\nGROUP BY h.bill_cust_id, c.cust_nm\nORDER BY order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "billed",
+    "outcome": "wrong answer",
+    "seconds": 20,
+    "sql": "SELECT c.cust_nm, COUNT(*) AS order_count\nFROM public.ord_hdr o\nJOIN public.cust_mst c ON o.bill_cust_id = c.cust_id\nWHERE o.ord_dt >= 20230101 AND o.ord_dt <= 20231231 AND o.sts != 'X'\nGROUP BY c.cust_nm, o.bill_cust_id\nORDER BY order_count DESC\nLIMIT 1"
+  },
+  {
+    "approach": "ontology",
+    "question": "billed",
+    "outcome": "right",
+    "seconds": 92,
+    "sql": "SELECT c.cust_nm, COUNT(*) AS order_count\nFROM public.ord_hdr h\nJOIN public.cust_mst c ON h.bill_cust_id = c.cust_id\nWHERE h.ord_dt BETWEEN 20230101 AND 20231231\n  AND h.sts != 'X'\nGROUP BY c.cust_nm\nORDER BY order_count DESC\nLIMIT 1"
+  }
+]
